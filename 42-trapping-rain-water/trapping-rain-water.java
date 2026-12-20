@@ -1,23 +1,26 @@
 class Solution {
     public int trap(int[] height) {
+        Deque<Integer> st = new ArrayDeque<>();
+        int n=height.length;
         int ans=0;
-        int l=0;
-        int r=height.length-1;
-        int lmax=-1;
-        int rmax=-1;
 
-        while(l<r){
-            lmax=Math.max(lmax,height[l]);
-            rmax=Math.max(rmax,height[r]);
+        for(int i=0 ; i< n ; i++){
+            while(!st.isEmpty() && height[st.peek()] < height[i]){
+                int bottom=st.pop();
+                if(st.isEmpty()){
+                    break;
+                }
+                int left = st.peek();
+                int right = i ;
+                int width=  right - left -1 ;
+                int bounded_height =Math.min(height[left],height[right]) - height[bottom];
+                int water = width * bounded_height;
 
-            if(lmax < rmax){
-                ans+= lmax-height[l];
-                l++;
-            }else{
-                ans+= rmax-height[r];
-                r--;
-            }
-        }
-       return ans;
+                if(water >= 0){
+                   ans += water;
+                }
+                
+            }st.push(i);
+        }return ans ;
     }
 }
